@@ -1,14 +1,135 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Управление — Качели</title><link rel="stylesheet" href="/styles.css"></head>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Качели — Панель управления</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .admin-panel {
+      max-width: 760px;
+      margin: 50px auto;
+      padding: 25px;
+    }
+    .admin-panel input {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: 10px;
+      border: 1px solid #555;
+      background: #171717;
+      color: white;
+      box-sizing: border-box;
+    }
+    .admin-panel button {
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #e6b83f;
+      color: #171717;
+      font-weight: bold;
+    }
+    .video-item {
+      padding: 15px;
+      margin-top: 12px;
+      background: #202020;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+    #status {
+      margin-top: 15px;
+    }
+  </style>
+</head>
 <body>
-  <header class="topbar"><a class="brand" href="/">КАЧЕЛИ<span>LIVE</span></a><form method="post" action="/control/logout"><button class="logout" type="submit">Выйти</button></form></header>
-  <main class="admin-main">
-    <p class="eyebrow">ЗАКРЫТЫЙ РАЗДЕЛ</p><h1>Панель управления</h1>
-    <div class="admin-grid">
-      <article class="admin-tile"><span>📺</span><h2>Прямой эфир</h2><p>Канал Twitch: <strong>kachelytv</strong></p><a href="https://www.twitch.tv/kachelytv" target="_blank" rel="noopener">Открыть Twitch ↗</a></article>
-      <article class="admin-tile"><span>📢</span><h2>Анонсы</h2><p>Раздел для будущего управления объявлениями.</p><small>Пока публикация анонсов редактируется в файле public/index.html.</small></article>
-      <article class="admin-tile"><span>📅</span><h2>Телепрограмма</h2><p>Раздел для будущего расписания передач.</p><small>Не публикуйте программы, пока права на показ не подтверждены.</small></article>
-    </div>
-    <p class="notice">Вы вошли как администратор. Пароль хранится в переменных окружения сервера, а не в коде сайта.</p>
+  <main class="admin-panel">
+    <h1>Панель управления «Качели»</h1>
+
+    <h2>Опубликовать YouTube-видео</h2>
+
+    <form id="videoForm">
+      <input
+        id="youtubeUrl"
+        type="url"
+        placeholder="Вставь ссылку на YouTube"
+        required
+      >
+      <button type="submit">Опубликовать</button>
+    </form>
+
+    <p id="status"></p>
+
+    <h2>Опубликованные видео</h2>
+    <div id="videos">Загрузка...</div>
+
+    <form action="/control/logout" method="POST">
+      <button type="submit">Выйти из админки</button>
+    </form>
   </main>
-</body></html>
+
+  <script>
+    const form = document.getElementById("videoForm");
+    const statusBox = document.getElementById("status");
+    const videosBox = document.getElementById("videos");
+
+    async function loadVideos() {
+      try {
+        const response = await fetch("/api/videos");
+        if (!response.ok) throw new Error("Ошибка загрузки");
+
+        const videos = await response.json();
+        videosBox.replaceChildren();
+
+        if (!videos.length) {
+          videosBox.textContent = "Пока нет опубликованных видео.";
+          return;
+        }
+
+        videos.forEach(video => {
+          const item = document.createElement("div");
+          item.className = "video-item";
+
+          const link = document.createElement("a");
+          link.href = video.youtube_url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = video.youtube_url;
+
+          item.appendChild(link);
+          videosBox.appendChild(item);
+        });
+      } catch {
+        videosBox.textContent = "Не удалось загрузить видео.";
+      }
+    }
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      statusBox.textContent = "Публикуем...";
+      const youtubeUrl = document.getElementById("youtubeUrl").value;
+
+      try {
+        const response = await fetch("/api/videos", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ youtube_url: youtubeUrl })
+        });
+
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Ошибка публикации");
+
+        statusBox.textContent = "Видео успешно опубликовано!";
+        form.reset();
+        await loadVideos();
+      } catch (error) {
+        statusBox.textContent = error.message;
+      }
+    });
+
+    loadVideos();
+  </script>
+</body>
+</html>
