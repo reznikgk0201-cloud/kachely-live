@@ -35,6 +35,54 @@
       <p class="hint">Если плеер не загружается, откройте <a id="twitch-link" href="https://www.twitch.tv/kachelytv" target="_blank" rel="noopener">канал «Качели» на Twitch</a>.</p>
     </section>
 
+<section class="section" id="videos">
+  <p class="eyebrow">ВИДЕОКАНАЛ</p>
+  <h2>Наши видео</h2>
+  <div id="youtube-videos" class="video-grid">
+    <p>Загружаем видео...</p>
+  </div>
+</section>
+
+<script>
+async function loadYouTubeVideos() {
+  const container = document.getElementById("youtube-videos");
+
+  try {
+    const response = await fetch("/api/videos");
+    if (!response.ok) throw new Error();
+
+    const videos = await response.json();
+    container.replaceChildren();
+
+    if (videos.length === 0) {
+      container.textContent = "Скоро здесь появятся наши видео!";
+      return;
+    }
+
+    videos.forEach(video => {
+      const match = video.youtube_url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+      if (!match) return;
+
+      const iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + match[1];
+      iframe.title = "Видео телеканала Качели";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+      iframe.style.width = "100%";
+      iframe.style.aspectRatio = "16 / 9";
+      iframe.style.border = "0";
+      iframe.style.borderRadius = "12px";
+
+      container.appendChild(iframe);
+    });
+  } catch {
+    container.textContent = "Не удалось загрузить видео.";
+  }
+}
+
+loadYouTubeVideos();
+</script>
+
     <section class="section" id="announcements">
       <p class="eyebrow">НОВОСТИ КАНАЛА</p>
       <h2>Анонсы</h2>
