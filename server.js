@@ -48,7 +48,8 @@ app.use(
         frameSrc: [
           "https://player.twitch.tv",
           "https://www.youtube.com",
-          "https://www.youtube-nocookie.com"
+          "https://www.youtube-nocookie.com",
+          "https://www.streamway.io"
         ],
         connectSrc: ["'self'"],
         objectSrc: ["'none'"],
