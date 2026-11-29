@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a35">
+  <title>Качели — телеканал</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/config.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">КАЧЕЛИ<span>LIVE</span></a>
+    <nav><a href="#live">Прямой эфир</a><a href="#announcements">Анонсы</a><a href="#about">О канале</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">ДЕТСКИЙ ТЕЛЕКАНАЛ</p>
+      <h1>Качели</h1>
+      <p class="lead">Мир мультфильмов, открытий и хорошего настроения.</p>
+      <a class="button" href="#live">Смотреть эфир</a>
+    </section>
+
+    <section class="section" id="live">
+      <div class="section-heading">
+        <div><p class="eyebrow">ОНЛАЙН</p><h2>Прямой эфир</h2></div>
+        <span class="live-pill"><i></i> Twitch</span>
+      </div>
+      <div class="player-wrap">
+        <iframe id="twitch-player" title="Прямой эфир телеканала Качели"
+          allowfullscreen="true" scrolling="no"
+          allow="autoplay; fullscreen"></iframe>
+      </div>
+      <p class="hint">Если плеер не загружается, откройте <a id="twitch-link" href="https://www.twitch.tv/kachelytv" target="_blank" rel="noopener">канал «Качели» на Twitch</a>.</p>
+    </section>
+
+    <section class="section" id="announcements">
+      <p class="eyebrow">НОВОСТИ КАНАЛА</p>
+      <h2>Анонсы</h2>
+      <article class="announcement">
+        <span class="date">СКОРО</span>
+        <h3>Готовимся к полноценному запуску</h3>
+        <p>Следите за обновлениями «Качелей». Информация о программе появится здесь.</p>
+      </article>
+    </section>
+
+    <section class="section about" id="about">
+      <h2>О телеканале</h2>
+      <p>«Качели» — независимый интернет-телеканал. Расписание и состав эфира будут объявляться отдельно.</p>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> Качели</span><a href="/control">Для администратора</a></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

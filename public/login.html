@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход администратора — Качели</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="shield">◆</div><p class="eyebrow">КАЧЕЛИ LIVE</p>
+    <h1>Панель администратора</h1>
+    <p class="muted">Введите пароль для продолжения.</p>
+    <form method="post" action="/control/login">
+      <label for="password">Пароль</label>
+      <input id="password" name="password" type="password" minlength="1" autocomplete="current-password" required autofocus>
+      <button class="button full" type="submit">Войти</button>
+    </form>
+    <a class="back-link" href="/">← На главную</a>
+  </main>
+</body>
+</html>
